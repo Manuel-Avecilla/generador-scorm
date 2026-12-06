@@ -1,0 +1,53 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+*.zip
+
+# Curso activo: enlace simbólico a plantilla/course o cursos/<slug>/course
+/course
+
+# Exportaciones: la carpeta se versiona, los ZIP no
+exportaciones/**/*
+!exportaciones/.gitkeep
+
+# Bandeja de documentos para el próximo curso
+entrada/*
+!entrada/.gitkeep
+
+# Preview export (comment this line to include in repo for GitHub Pages deployment)
+course-preview/
+
+# Environment
+.env
+.env.local
+
+# Google Cloud service account credentials (NEVER commit these!)
+**/service-account*.json
+**/*-credentials.json
+**/*-keyfile.json
+
+# System files
+.DS_Store
+Thumbs.db
+
+# IDE (keep the shared MCP settings)
+.idea/
+.vscode/*
+!.vscode/mcp.json
+*.swp
+*.swo
+
+# CourseCode Cloud (project binding)
+.coursecode/
+
+# Narration cache
+.narration-cache.json
+
+# Logs
+*.log
+npm-debug.log*
+
+# Claude Code (ajustes locales)
+.claude/settings.local.json

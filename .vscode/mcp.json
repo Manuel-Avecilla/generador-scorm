@@ -1,0 +1,15 @@
+{
+  "servers": {
+    "coursecode": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "${workspaceFolder}/node_modules/coursecode/bin/cli.js",
+        "mcp"
+      ],
+      "env": {
+        "COURSECODE_PROJECT_DIR": "${workspaceFolder}"
+      }
+    }
+  }
+}

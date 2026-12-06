@@ -1,0 +1,75 @@
+/* ============================================================================
+   PLANTILLA MAESTRA · Tema visual común a todos los cursos
+   ============================================================================
+   Diseño neutro, moderno y fácilmente adaptable (especificación, apartado 10).
+   Para aplicar una identidad corporativa basta con cambiar la paleta de la
+   sección 1; el resto de colores (claros, oscuros, modo oscuro) se derivan
+   automáticamente en framework/css/design-tokens.css.
+   ============================================================================ */
+
+:root {
+    /* 1. Paleta base ------------------------------------------------------- */
+    --palette-blue: #1f4e79;        /* Color principal: títulos, botones, enlaces */
+    --palette-blue-light: #2f6fad;  /* Información */
+    --palette-green: #1d7648;       /* Superado / correcto */
+    --palette-red: #b42318;         /* No superado / incorrecto */
+    --palette-amber: #b25e09;       /* Avisos */
+    --palette-yellow: #e0a100;      /* Acento */
+    --palette-charcoal: #1f2a37;    /* Texto principal */
+
+    /* 2. Color secundario neutro (botones Anterior/Siguiente, acciones secundarias) */
+    --color-secondary: #e6ebf1;
+    --color-secondary-light: #f3f6f9;
+    --color-secondary-dark: #3d4b5c;
+    --color-secondary-hover: #d5dde6;
+    --color-secondary-text: #1f2a37;
+    --color-secondary-vibrant: var(--palette-blue-light);
+
+    /* 3. Tipografía legible -------------------------------------------------- */
+    --font-size-base: 1.0625rem;    /* 17 px de texto base */
+
+    /* 4. Estilos de componentes ---------------------------------------------- */
+    --card-style: outlined;
+    --tab-style: default;
+    --accordion-style: separated;
+}
+
+/* Líneas de lectura cómodas en los párrafos de contenido */
+#slide-container p,
+#slide-container li {
+    line-height: 1.6;
+}
+
+/* Tablas: sin desplazamiento horizontal de la página en pantallas pequeñas */
+.tabla-adaptable {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.tabla-adaptable table {
+    width: 100%;
+    min-width: 0;
+}
+
+.tabla-adaptable th {
+    text-align: left;
+}
+
+/* Código en línea (nombres de carpetas y archivos) que puede partirse */
+#slide-container code {
+    overflow-wrap: anywhere;
+}
+
+/* Títulos de pasos y tarjetas: jerarquía visual moderada */
+#slide-container .step-content h2,
+#slide-container .step-content h3,
+#slide-container .card-body h2,
+#slide-container .card-body h3 {
+    font-size: var(--font-size-xl);
+    line-height: 1.3;
+}
+
+#slide-container .callout__title {
+    font-size: var(--font-size-lg);
+}

@@ -1,0 +1,48 @@
+{
+  "name": "generador-scorm",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Fábrica de cursos SCORM con plantilla común (CourseCode)",
+  "engines": {
+    "node": ">=22.15.0"
+  },
+  "scripts": {
+    "dev": "vite build --mode development --watch",
+    "build": "npm run lint && vite build",
+    "build:watch": "vite build --mode development --watch",
+    "lint": "eslint . --max-warnings 0",
+    "lint:fix": "eslint . --fix",
+    "validar": "node scripts/validar-curso.mjs",
+    "probar": "node scripts/probar-curso.mjs",
+    "nueva-leccion": "node scripts/nueva-leccion.mjs",
+    "postinstall": "node scripts/postinstall.mjs",
+    "cursos": "node scripts/cursos.mjs",
+    "nuevo": "node scripts/nuevo.mjs",
+    "abrir": "node scripts/abrir.mjs",
+    "paquete": "node scripts/paquete.mjs",
+    "actualizar-motor": "node scripts/actualizar-motor.mjs"
+  },
+  "dependencies": {
+    "@xapi/cmi5": "^1.4.0",
+    "lz-string": "^1.5.0",
+    "marked": "^17.0.6",
+    "marked-gfm-heading-id": "^4.1.4"
+  },
+  "devDependencies": {
+    "archiver": "^8.0.0",
+    "eslint": "^10.13.0",
+    "globals": "^17.7.0",
+    "vite": "~8.1.6",
+    "vite-plugin-static-copy": "^4.1.1",
+    "coursecode": "^0.4.6"
+  },
+  "overrides": {
+    "uuid": "^11.1.1"
+  },
+  "pnpm": {
+    "overrides": {
+      "uuid": "^11.1.1"
+    }
+  }
+}

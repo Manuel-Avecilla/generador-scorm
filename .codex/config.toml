@@ -1,0 +1,4 @@
+# Codex reads project settings only after you trust this folder.
+[mcp_servers.coursecode]
+command = "node"
+args = ["node_modules/coursecode/bin/cli.js", "mcp"]
