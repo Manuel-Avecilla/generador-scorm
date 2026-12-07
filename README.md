@@ -1,42 +1,52 @@
 # Fábrica de cursos SCORM
 
-Genera cursos de formación en formato SCORM a partir de tus documentos, con **Claude Code** y el plugin **CourseCode**. Todos los cursos comparten la misma estructura: portada, información general, instrucciones, índice, lecciones con evaluación (10 preguntas de un banco de 20), examen final de 20 preguntas y resultado.
+Convierte tus documentos (PDF, Word o Markdown) en cursos SCORM listos para Moodle u otro LMS, usando **Claude Code** y el plugin **CourseCode**.
+
+Todos los cursos tienen la misma estructura: portada, información general, instrucciones, índice, lecciones con evaluación (10 preguntas de un banco de 20), examen final de 20 preguntas y resultado.
 
 ## Requisitos
-- Node.js 22.15 o posterior.
-- Claude Code con el plugin CourseCode instalado.
-- En Windows: activar el **Modo de desarrollador** (el repositorio usa un enlace simbólico).
+- [Node.js](https://nodejs.org) 22.15 o posterior.
+- Una cuenta de Claude (para usar Claude Code).
+- En Windows: activa el **Modo de desarrollador** (el repositorio usa un enlace simbólico).
 
-## Primera vez
+## Instalación (solo la primera vez)
+
+**1. Instala Claude Code y el plugin CourseCode**
 ```bash
-git clone <este repositorio>
+curl -fsSL https://claude.ai/install.sh | bash
+claude plugin marketplace add course-code-framework/coursecode
+claude plugin install coursecode@coursecode
+```
+
+**2. Descarga el repositorio**
+```bash
+git clone https://github.com/Manuel-Avecilla/generador-scorm.git
 cd generador-scorm
 npm install
 ```
-Abre `CONFIGURACION.md` y rellena tu **autor** y **organización**, y, si quieres, los textos fijos (contacto, mensaje de cierre). Se aplicarán a todos los cursos nuevos.
+
+**3. Pon tus datos**: abre `CONFIGURACION.md` y rellena `autor` y `organizacion` (y, si quieres, los textos de contacto y cierre). Se aplican a todos los cursos nuevos.
+
+**4. Comprueba que todo funciona**: abre Claude Code dentro de la carpeta (`claude`). La primera vez te pedirá aprobar el servidor `coursecode`: acéptalo. Con `/plugin` puedes ver que el plugin está activo.
 
 ## Crear un curso
-1. Abre Claude Code en esta carpeta.
-2. Pídelo con tus palabras, por ejemplo:
-   > Genera un curso llamado «Prevención de riesgos en oficinas» con estos documentos: ~/Documentos/tema1.pdf, ~/Documentos/tema2.docx
-   
-   También puedes dejar los documentos en la carpeta `entrada/` y decir «genera un curso con los documentos de entrada».
-3. Claude te pedirá el porcentaje de aprobado (60 % por defecto), te enseñará el esquema para que lo apruebes y construirá el curso.
-4. El ZIP queda en `exportaciones/<curso>/`. Súbelo a tu LMS (Moodle, etc.) como paquete SCORM.
-
-Un documento = una lección, en el orden en que los entregas.
+1. Copia tus documentos en `entrada/`. **Cada documento será una lección**, en el orden en que los entregues.
+2. Abre Claude Code en la carpeta del repositorio y pídelo con tus palabras:
+   > Genera un curso con los documentos de la carpeta entrada/
+3. Claude te preguntará el porcentaje de aprobado (60 % por defecto) y te enseñará el esquema para que lo apruebes antes de construirlo.
+4. El ZIP queda en `exportaciones/<curso>/`. Súbelo a tu LMS como paquete SCORM.
 
 ## Modificar un curso
-Pide a Claude el cambio («en el curso de prevención, corrige la pregunta 5 de la lección 2») y que genere el paquete de nuevo.
+Pídeselo a Claude, por ejemplo:
+> En el curso de prevención, corrige la pregunta 5 de la lección 2 y genera el paquete de nuevo.
 
-## Organización
+## Carpetas
 | Carpeta | Contenido |
 |---|---|
-| `cursos/` | Tus cursos, uno por carpeta, con una ficha `CURSO.md` |
-| `exportaciones/` | Los ZIP listos para el LMS |
-| `entrada/` | Bandeja opcional para los documentos del próximo curso |
-| `plantilla/` | Curso de ejemplo y base de todos los cursos |
-| `CONFIGURACION.md` | Tus valores por defecto |
-| `docs/` | Especificación, reglas de redacción y documentación técnica |
+| `entrada/` | Documentos para el próximo curso |
+| `cursos/` | Tus cursos, uno por carpeta |
+| `exportaciones/` | Los ZIP para subir al LMS |
+| `plantilla/` | Base común de todos los cursos (no se toca) |
+| `docs/` | Especificación y reglas de redacción |
 
-Comandos disponibles: ver la tabla de `CLAUDE.md` (`npm run cursos` muestra todos tus cursos).
+`npm run cursos` lista todos tus cursos. El resto de comandos están en `CLAUDE.md`.
