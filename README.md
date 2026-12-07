@@ -11,23 +11,32 @@ Todos los cursos tienen la misma estructura: portada, información general, inst
 
 ## Instalación (solo la primera vez)
 
-**1. Instala Claude Code y el plugin CourseCode**
+**1. Instala Claude Code**
 ```bash
 curl -fsSL https://claude.ai/install.sh | bash
+```
+
+**2. Instala plugin CourseCode**
+```bash
 claude plugin marketplace add course-code-framework/coursecode
 claude plugin install coursecode@coursecode
 ```
 
-**2. Descarga el repositorio**
+**3. Comprueba que todo funciona**: 
+- Abre Claude Code, en una terminal escribe: 
+```bash
+claude
+```
+La primera vez te pedirá aprobar el servidor `coursecode`: acéptalo. Con `/plugin` puedes ver que el plugin está activo.
+
+**4. Descarga el repositorio**
 ```bash
 git clone https://github.com/Manuel-Avecilla/generador-scorm.git
 cd generador-scorm
 npm install
 ```
 
-**3. Pon tus datos**: abre `CONFIGURACION.md` y rellena `autor` y `organizacion` (y, si quieres, los textos de contacto y cierre). Se aplican a todos los cursos nuevos.
-
-**4. Comprueba que todo funciona**: abre Claude Code dentro de la carpeta (`claude`). La primera vez te pedirá aprobar el servidor `coursecode`: acéptalo. Con `/plugin` puedes ver que el plugin está activo.
+**5. Pon tus datos**: abre `CONFIGURACION.md` y rellena `autor` y `organizacion` (y, si quieres, los textos de contacto y cierre). Se aplican a todos los cursos nuevos.
 
 ## Crear un curso
 1. Copia tus documentos en `entrada/`. **Cada documento será una lección**, en el orden en que los entregues.
